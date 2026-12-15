@@ -4,6 +4,7 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { createElement } from "react";
 import { ResumePDF } from "@/components/pdf/ResumePDF";
 import { prisma } from "@/lib/prisma";
+import { isTemplateId, normalizeAccentColor } from "@/types/resume";
 
 export async function GET(request: NextRequest) {
     try {
@@ -20,9 +21,17 @@ export async function GET(request: NextRequest) {
             );
         }
 
+        const template = isTemplateId(resume.template)
+            ? resume.template
+            : "modern";
+        const accentColor = normalizeAccentColor(resume.accentColor);
+
         const pdfDocument = createElement(ResumePDF, {
             data: resume as unknown as Parameters<typeof ResumePDF>[0]["data"],
             lang,
+            template,
+            accentColor,
+            sectionOrder: resume.sectionOrder,
         }) as Parameters<typeof renderToBuffer>[0];
         const pdfBuffer = await renderToBuffer(pdfDocument);
 

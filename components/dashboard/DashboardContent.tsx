@@ -4,7 +4,14 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
 import { ResumePreviewCard } from "@/components/dashboard/ResumePreviewCard";
+import { DesignSettings } from "@/components/dashboard/DesignSettings";
+import { ImportResumeCard } from "@/components/dashboard/ImportResumeCard";
 import ResumeForm from "@/components/pdf/ResumePDFForm";
+import {
+    isTemplateId,
+    normalizeAccentColor,
+    normalizeSectionOrder,
+} from "@/types/resume";
 
 export async function DashboardContent() {
     await connection();
@@ -13,6 +20,10 @@ export async function DashboardContent() {
 
     let resume = await prisma.resume.findFirst();
     if (!resume) resume = await prisma.resume.create({ data: {} });
+
+    const template = isTemplateId(resume.template) ? resume.template : "modern";
+    const accentColor = normalizeAccentColor(resume.accentColor);
+    const sectionOrder = normalizeSectionOrder(resume.sectionOrder);
 
     const userName =
         session.user.name?.trim().split(/\s+/)[0] || "Utilisateur";
@@ -25,6 +36,25 @@ export async function DashboardContent() {
                 <ResumePreviewCard lang="fr" />
                 <ResumePreviewCard lang="en" />
             </section>
+
+            <section className="space-y-3 sm:space-y-4 lg:space-y-5">
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                    <h2 className="text-base font-bold text-slate-900 sm:text-lg lg:text-xl dark:text-white">
+                        Design du CV
+                    </h2>
+                    <p className="text-[11px] text-slate-500 sm:text-xs lg:text-sm dark:text-slate-400">
+                        Choisissez un modèle avant de rédiger, ou changez-le à tout moment.
+                    </p>
+                </div>
+                <DesignSettings
+                    key={`${template}-${accentColor}-${sectionOrder.join(",")}`}
+                    template={template}
+                    accentColor={accentColor}
+                    sectionOrder={sectionOrder}
+                />
+            </section>
+
+            <ImportResumeCard />
 
             <section className="space-y-3 sm:space-y-4 lg:space-y-5">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
