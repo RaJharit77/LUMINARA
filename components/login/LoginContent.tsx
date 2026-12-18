@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { useSearchParams } from "next/navigation";
+import { Logo } from "@/components/brand/Logo";
 import {
     ArrowRight,
     AlertCircle,
@@ -48,13 +49,11 @@ export function LoginContent() {
 
                     <div className="relative">
                         <div className="flex items-center gap-3">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg shadow-blue-600/30">
-                                <FileText className="h-6 w-6" />
-                            </div>
+                            <Logo className="h-11 w-11 shadow-lg shadow-indigo-600/30 rounded-xl" />
                             <div>
-                                <p className="text-base font-bold text-white">Lumina CV</p>
+                                <p className="text-base font-bold text-white">LUMINARA</p>
                                 <p className="text-[10px] font-medium tracking-[0.2em] text-slate-400">
-                                    PERSONAL WORKSPACE
+                                    LEGENDARY CV STUDIO
                                 </p>
                             </div>
                         </div>
@@ -105,22 +104,20 @@ export function LoginContent() {
                     </div>
 
                     <div className="relative flex items-center justify-between text-xs text-slate-500">
-                        <span>Lumina CV © {new Date().getFullYear()}</span>
+                        <span>LUMINARA © {new Date().getFullYear()}</span>
                         <span>Private workspace</span>
                     </div>
                 </section>
 
                 <section className="flex flex-col justify-center p-5 sm:p-8 md:p-10 lg:p-10 xl:p-14">
                     <div className="mb-8 flex items-center gap-3 sm:mb-10 lg:hidden">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
-                            <FileText className="h-5 w-5" />
-                        </div>
+                        <Logo className="h-10 w-10 rounded-xl" />
                         <div>
                             <p className="text-sm font-bold text-slate-900 dark:text-white">
-                                Lumina CV
+                                LUMINARA
                             </p>
                             <p className="text-[10px] tracking-widest text-slate-400">
-                                PERSONAL WORKSPACE
+                                LEGENDARY CV STUDIO
                             </p>
                         </div>
                     </div>

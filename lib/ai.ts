@@ -1,3 +1,12 @@
+/**
+ * Intégration Mistral AI (api.mistral.ai) pour deux usages :
+ * 1. `structureResumeText` : transforme le texte brut d'un CV importé
+ *    (PDF/DOCX/TXT) en données structurées exploitables par le formulaire.
+ * 2. `improveResumeText` : réécrit un résumé ou des puces d'expérience
+ *    selon un ton choisi (professionnel, concis, impact).
+ *
+ * Nécessite la variable d'environnement `MISTRAL_API_KEY`.
+ */
 const MISTRAL_API_URL = "https://api.mistral.ai/v1/chat/completions";
 const MISTRAL_MODEL = "mistral-small-latest";
 

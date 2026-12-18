@@ -1,3 +1,10 @@
+/**
+ * POST /api/cv/import — import d'un CV existant.
+ * Reçoit un fichier (PDF, DOCX ou TXT, max 5 Mo), en extrait le texte
+ * (`unpdf` / `mammoth`), le structure via Mistral AI et renvoie un JSON
+ * prêt à être appliqué par l'action serveur `applyImportedResume`.
+ * Nécessite `MISTRAL_API_KEY`.
+ */
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { structureResumeText, sanitizeStructuredResume } from "@/lib/ai";

@@ -17,6 +17,7 @@ import {
     type EducationData,
     type LanguageData,
 } from "@/types/resume";
+import { parseResumeBackup } from "@/lib/backup";
 import type { Prisma } from "@/generated/prisma/client";
 
 function asJson(value: unknown): Prisma.InputJsonValue {
@@ -33,6 +34,10 @@ async function getExistingResume() {
     return prisma.resume.findFirst();
 }
 
+/**
+ * Enregistre le contenu des deux versions (FR et EN) du CV depuis l'éditeur.
+ * Crée la ligne `Resume` si elle n'existe pas encore.
+ */
 export async function updateResume(data: Record<string, unknown>) {
     await requireSession();
 
@@ -45,6 +50,10 @@ export async function updateResume(data: Record<string, unknown>) {
     revalidatePath("/dashboard");
 }
 
+/**
+ * Traduit automatiquement la version française vers la version anglaise
+ * (DeepL) en préservant identifiants, photo et liens.
+ */
 export async function translateFromFrench() {
     await requireSession();
 
@@ -52,50 +61,70 @@ export async function translateFromFrench() {
     if (!resume) throw new Error("Aucun CV trouvé");
 
     const fr = {
-        profile: resume.profileFr as any,
-        experiences: (resume.experienceFr as any[]) ?? [],
-        education: (resume.educationFr as any[]) ?? [],
-        skills: (resume.skillsFr as string[]) ?? [],
-        languages: (resume.languagesFr as any[]) ?? [],
-        interests: (resume.interestsFr as string[]) ?? [],
+        profile: (resume.profileFr ??
+            {}) as unknown as TranslatableResume["profile"],
+        experiences: ((resume.experienceFr ??
+            []) as unknown) as TranslatableResume["experiences"],
+        education: ((resume.educationFr ??
+            []) as unknown) as TranslatableResume["education"],
+        skills: ((resume.skillsFr ??
+            []) as unknown) as TranslatableResume["skills"],
+        languages: ((resume.languagesFr ??
+            []) as unknown) as TranslatableResume["languages"],
+        interests: ((resume.interestsFr ??
+            []) as unknown) as TranslatableResume["interests"],
     };
 
     const en = await translateResumeToEnglish(fr);
 
     // On ne remplace que les champs textuels, on garde les IDs et les photos
+    const previousEnProfile = (resume.profileEn ??
+        {}) as TranslatableResume["profile"];
+    const previousEnExperiences =
+        (resume.experienceEn as TranslatableResume["experiences"]) ?? [];
+    const previousEnEducation =
+        (resume.educationEn as TranslatableResume["education"]) ?? [];
+    const previousEnLanguages =
+        (resume.languagesEn as TranslatableResume["languages"]) ?? [];
+
     const enMerged = {
-        profile: { ...(resume.profileEn as any), ...en.profile },
-        experiences: (resume.experienceEn as any[])?.map((exp, i) => ({
+        profile: { ...previousEnProfile, ...en.profile },
+        experiences: previousEnExperiences.map((exp, i) => ({
             ...exp,
             description: en.experiences[i]?.description ?? exp.description,
-        })) ?? [],
-        education: (resume.educationEn as any[])?.map((edu, i) => ({
+        })),
+        education: previousEnEducation.map((edu, i) => ({
             ...edu,
             degree: en.education[i]?.degree ?? edu.degree,
-        })) ?? [],
+        })),
         skills: en.skills,
-        languages: (resume.languagesEn as any[])?.map((l, i) => ({
+        languages: previousEnLanguages.map((l, i) => ({
             ...l,
             name: en.languages[i]?.name ?? l.name,
             level: en.languages[i]?.level ?? l.level,
-        })) ?? [],
+        })),
         interests: en.interests,
     };
 
     await prisma.resume.update({
         where: { id: resume.id },
         data: {
-            profileEn: enMerged.profile,
-            experienceEn: enMerged.experiences,
-            educationEn: enMerged.education,
-            skillsEn: enMerged.skills,
-            languagesEn: enMerged.languages,
-            interestsEn: enMerged.interests,
+            profileEn: asJson(enMerged.profile),
+            experienceEn: asJson(enMerged.experiences),
+            educationEn: asJson(enMerged.education),
+            skillsEn: asJson(enMerged.skills),
+            languagesEn: asJson(enMerged.languages),
+            interestsEn: asJson(enMerged.interests),
         },
     });
 
     revalidatePath("/dashboard");
 }
+/**
+ * Enregistre les paramètres de design choisis dans la galerie de modèles :
+ * template, couleur d'accent et ordre des sections. Appliqués aux PDF
+ * FR et EN.
+ */
 export async function updateResumeSettings(input: {
     template: string;
     accentColor: string;
@@ -119,6 +148,10 @@ export async function updateResumeSettings(input: {
     revalidatePath("/dashboard");
 }
 
+/**
+ * Réécrit un texte du CV via Mistral AI (résumé ou puces d'expérience)
+ * selon le ton choisi, et renvoie les lignes produites.
+ */
 export async function improveWithAI(input: {
     kind: "summary" | "experience";
     text: string[];
@@ -140,6 +173,7 @@ export async function improveWithAI(input: {
     return { lines };
 }
 
+/** Données de CV importées, telles que renvoyées par /api/cv/import. */
 export interface ImportedResumeData {
     profile: Partial<ProfileData>;
     experiences: Partial<ExperienceData>[];
@@ -152,6 +186,10 @@ export interface ImportedResumeData {
 /**
  * Applique un CV importé (PDF/DOCX structuré par IA) sur la version française.
  * Le contenu actuel est remplacé, mais la photo est conservée.
+ */
+/**
+ * Applique un CV importé (PDF/DOCX structuré par IA) sur la version
+ * française. Le contenu actuel est remplacé, mais la photo est conservée.
  */
 export async function applyImportedResume(
     imported: ImportedResumeData,
@@ -254,6 +292,87 @@ export async function applyImportedResume(
                 interestsEn: asJson(en.interests),
             },
         });
+    }
+
+    revalidatePath("/dashboard");
+}
+
+/**
+ * Renvoie l'intégralité des données du CV (FR + EN + design) sous une forme
+ * sérialisable, pour la sauvegarde JSON côté client.
+ */
+/**
+ * Renvoie l'intégralité des données du CV (FR + EN + design) sous une forme
+ * sérialisable, pour la sauvegarde JSON côté client.
+ */
+export async function exportResumeBackup() {
+    await requireSession();
+
+    const resume = await getExistingResume();
+    if (!resume) throw new Error("Aucun CV trouvé");
+
+    return {
+        profileFr: resume.profileFr,
+        experienceFr: resume.experienceFr,
+        educationFr: resume.educationFr,
+        skillsFr: resume.skillsFr,
+        languagesFr: resume.languagesFr,
+        interestsFr: resume.interestsFr,
+
+        profileEn: resume.profileEn,
+        experienceEn: resume.experienceEn,
+        educationEn: resume.educationEn,
+        skillsEn: resume.skillsEn,
+        languagesEn: resume.languagesEn,
+        interestsEn: resume.interestsEn,
+
+        template: resume.template,
+        accentColor: resume.accentColor,
+        sectionOrder: normalizeSectionOrder(resume.sectionOrder),
+        exportedAt: new Date().toISOString(),
+        version: 1 as const,
+    };
+}
+
+/**
+ * Restaure une sauvegarde JSON précédemment exportée.
+ * Le contenu actuel (FR, EN et design) est entièrement remplacé.
+ */
+/**
+ * Restaure une sauvegarde JSON précédemment exportée.
+ * Le contenu actuel (FR, EN et design) est entièrement remplacé.
+ */
+export async function restoreResumeBackup(rawBackup: unknown) {
+    await requireSession();
+
+    const backup = parseResumeBackup(rawBackup);
+    if (!backup) throw new Error("Fichier de sauvegarde invalide");
+
+    const data = {
+        profileFr: asJson(backup.profileFr),
+        experienceFr: asJson(backup.experienceFr),
+        educationFr: asJson(backup.educationFr),
+        skillsFr: asJson(backup.skillsFr),
+        languagesFr: asJson(backup.languagesFr),
+        interestsFr: asJson(backup.interestsFr),
+
+        profileEn: asJson(backup.profileEn),
+        experienceEn: asJson(backup.experienceEn),
+        educationEn: asJson(backup.educationEn),
+        skillsEn: asJson(backup.skillsEn),
+        languagesEn: asJson(backup.languagesEn),
+        interestsEn: asJson(backup.interestsEn),
+
+        ...(backup.template ? { template: backup.template } : {}),
+        ...(backup.accentColor ? { accentColor: backup.accentColor } : {}),
+        ...(backup.sectionOrder ? { sectionOrder: backup.sectionOrder } : {}),
+    };
+
+    const existing = await getExistingResume();
+    if (existing) {
+        await prisma.resume.update({ where: { id: existing.id }, data });
+    } else {
+        await prisma.resume.create({ data });
     }
 
     revalidatePath("/dashboard");

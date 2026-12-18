@@ -1,3 +1,7 @@
+/**
+ * GET /api/cv/pdf?lang=fr|en — génère et renvoie le CV au format PDF A4,
+ * dans le modèle et la couleur d'accent enregistrés en base.
+ */
 
 import { NextRequest, NextResponse } from "next/server";
 import { renderToBuffer } from "@react-pdf/renderer";
@@ -7,10 +11,10 @@ import { prisma } from "@/lib/prisma";
 import { isTemplateId, normalizeAccentColor } from "@/types/resume";
 
 export async function GET(request: NextRequest) {
-    try {
-        const searchParams = request.nextUrl.searchParams;
+    const searchParams = request.nextUrl.searchParams;
+    const lang = searchParams.get("lang") === "en" ? "en" : "fr";
 
-        const lang = searchParams.get("lang") === "en" ? "en" : "fr";
+    try {
 
         const resume = await prisma.resume.findFirst();
 

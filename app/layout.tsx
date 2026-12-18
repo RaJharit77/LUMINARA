@@ -14,15 +14,15 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Lumina CV — Gestion de CV bilingue",
-    template: "%s · Lumina CV",
+    default: "Luminara — Gestion de CV bilingue",
+    template: "%s · Luminara",
   },
   description:
-    "Créez, gérez et exportez votre CV professionnel bilingue (FR/EN) en PDF A4. Une plateforme sécurisée propulsée par Next.js, Prisma et NeonDB.",
-  applicationName: "Lumina CV",
+    "Luminara — forgez un CV légendaire bilingue (FR/EN) : 4 modèles, import par IA, amélioration du texte et export PDF A4. Propulsé par Next.js, Prisma et NeonDB.",
+  applicationName: "Luminara",
   authors: [{ name: "Rajoharitiana Ainasoa Raharison", url: siteUrl }],
   creator: "Rajoharitiana Ainasoa Raharison",
-  publisher: "Lumina CV",
+  publisher: "Luminara",
   generator: "Next.js",
   keywords: [
     "CV",
@@ -54,24 +54,24 @@ export const metadata: Metadata = {
     locale: "fr_FR",
     alternateLocale: ["en_US"],
     url: siteUrl,
-    siteName: "Lumina CV",
-    title: "Lumina CV — Gestion de CV bilingue",
+    siteName: "Luminara",
+    title: "Luminara — Gestion de CV bilingue",
     description:
-      "Créez, gérez et exportez votre CV professionnel bilingue (FR/EN) en PDF A4.",
+      "Luminara — forgez un CV légendaire bilingue (FR/EN) et exportez-le en PDF A4.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Lumina CV — Aperçu",
+        alt: "Luminara — Aperçu",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lumina CV — Gestion de CV bilingue",
+    title: "Luminara — Gestion de CV bilingue",
     description:
-      "Créez, gérez et exportez votre CV professionnel bilingue (FR/EN) en PDF A4.",
+      "Luminara — forgez un CV légendaire bilingue (FR/EN) et exportez-le en PDF A4.",
     images: ["/og-image.png"],
     creator: "@Rajharit77",
   },
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/favicon.ico" }],
+    icon: [{ url: "/icon.svg" }, { url: "/favicon.ico" }],
     apple: [{ url: "/apple-touch-icon.png" }],
   },
   manifest: "/manifest.webmanifest",

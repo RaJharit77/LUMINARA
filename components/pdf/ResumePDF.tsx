@@ -42,7 +42,7 @@ export function ResumePDF({
             title={`${content.displayName} - CV (${lang.toUpperCase()})`}
             author={content.displayName}
             subject={content.profile?.title || content.t.emptyProfile}
-            creator="Lumina CV"
+            creator="Luminara"
             language={lang}
         >
             {template === "classic" && <ClassicTemplate {...pageProps} />}

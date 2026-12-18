@@ -2,7 +2,8 @@
 
 import { signOut } from "next-auth/react";
 import Link from "next/link";
-import { LogOut, Sparkles } from "lucide-react";
+import { LogOut } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 
 export function DashboardHeader() {
     return (
@@ -12,15 +13,13 @@ export function DashboardHeader() {
                     href="/dashboard"
                     className="flex min-w-0 items-center gap-2 sm:gap-3"
                 >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-linear-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/25 sm:h-9 sm:w-9">
-                        <Sparkles className="h-4 w-4 sm:h-5 sm:w-5" />
-                    </div>
+                    <Logo className="h-8 w-8 shrink-0 rounded-xl shadow-lg shadow-indigo-500/25 sm:h-9 sm:w-9" />
                     <div className="min-w-0">
                         <p className="truncate text-xs font-bold tracking-tight text-slate-900 sm:text-sm dark:text-white">
-                            Lumina CV
+                            LUMINARA
                         </p>
                         <p className="hidden truncate text-[10px] font-medium tracking-wider text-slate-400 sm:block">
-                            PERSONAL WORKSPACE
+                            LEGENDARY CV STUDIO
                         </p>
                     </div>
                 </Link>
