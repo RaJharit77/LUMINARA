@@ -1,3 +1,59 @@
+/** Modèles de CV disponibles dans la galerie. */
+export type TemplateId = "modern" | "classic" | "minimal" | "sidebar";
+
+export const TEMPLATE_IDS: TemplateId[] = [
+    "modern",
+    "classic",
+    "minimal",
+    "sidebar",
+];
+
+export function isTemplateId(value: unknown): value is TemplateId {
+    return typeof value === "string" && TEMPLATE_IDS.includes(value as TemplateId);
+}
+
+/** Clés des sections du CV, utilisées pour l'ordre d'affichage. */
+export type SectionKey =
+    | "summary"
+    | "experiences"
+    | "education"
+    | "skills"
+    | "languages"
+    | "interests";
+
+export const DEFAULT_SECTION_ORDER: SectionKey[] = [
+    "summary",
+    "experiences",
+    "education",
+    "skills",
+    "languages",
+    "interests",
+];
+
+export function isSectionKey(value: unknown): value is SectionKey {
+    return (
+        typeof value === "string" &&
+        DEFAULT_SECTION_ORDER.includes(value as SectionKey)
+    );
+}
+
+/** Complète et déduplique un ordre de sections stocké en base. */
+export function normalizeSectionOrder(value: unknown): SectionKey[] {
+    if (!Array.isArray(value)) return [...DEFAULT_SECTION_ORDER];
+
+    const cleaned = value.filter(isSectionKey);
+    const missing = DEFAULT_SECTION_ORDER.filter((key) => !cleaned.includes(key));
+
+    return [...cleaned, ...missing];
+}
+
+export const DEFAULT_ACCENT_COLOR = "#4F46E5";
+
+export function normalizeAccentColor(value: unknown): string {
+    if (typeof value !== "string") return DEFAULT_ACCENT_COLOR;
+    return /^#[0-9a-fA-F]{6}$/.test(value) ? value : DEFAULT_ACCENT_COLOR;
+}
+
 export interface ProfileData {
     name: string;
     title: string;

@@ -1,5 +1,35 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Fonctionnalités
+
+- **CV bilingue FR / EN** avec traduction automatique DeepL (`DEEPL_API_KEY`).
+- **4 modèles de CV** (Moderne, Classique, Minimal, Colonne latérale) avec
+  couleur d'accent personnalisable et ordre des sections réglable. Le design
+  s'applique aux deux langues et se choisit avant ou pendant la rédaction.
+- **Import d'un CV existant** (PDF, DOCX ou TXT) : l'IA Mistral extrait et
+  structure les informations, puis vous les révisez dans l'éditeur.
+- **Amélioration du texte par IA** : résumé professionnel et puces
+  d'expérience réécrits selon trois styles (Professionnel, Concis, Impact).
+- **Barre de complétion** du CV en temps réel dans l'éditeur.
+
+### Variables d'environnement
+
+En plus des variables existantes (`DATABASE_URL`, `GITHUB_ID`,
+`GITHUB_SECRET`, `DEEPL_API_KEY`, …), l'import et l'amélioration par IA
+nécessitent :
+
+```
+MISTRAL_API_KEY=...   # clé depuis https://console.mistral.ai
+```
+
+Après toute modification de `prisma/schema.prisma`, générer le client et
+appliquer les migrations :
+
+```bash
+pnpm exec prisma generate
+pnpm exec prisma migrate deploy
+```
+
 ## Getting Started
 
 First, run the development server:

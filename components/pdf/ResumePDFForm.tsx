@@ -9,6 +9,7 @@ import {
 import {
     useForm,
     useFieldArray,
+    useWatch,
     Controller,
     type Control,
     type UseFormRegister,
@@ -18,9 +19,15 @@ import {
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { updateResume, translateFromFrench } from "@/app/dashboard/actions";
+import {
+    improveWithAI,
+    updateResume,
+    translateFromFrench,
+} from "@/app/dashboard/actions";
+import type { ImproveTone } from "@/lib/ai";
 import {
     normalizeResume,
+    type ResumeData,
     type ResumeFormInitialData,
     type ResumeFormValues,
 } from "@/types/resume";
@@ -113,6 +120,15 @@ const translations = {
         descriptionHint: "Une réalisation par ligne.",
         skillsHint: "Séparez chaque compétence par une virgule.",
         interestsHint: "Séparez chaque centre d'intérêt par une virgule.",
+        aiImprove: "Améliorer avec l'IA",
+        aiImproving: "Amélioration...",
+        aiToneLabel: "Style IA",
+        aiToneProfessional: "Professionnel",
+        aiToneConcise: "Concis",
+        aiToneImpact: "Impact",
+        aiEmpty: "Écrivez d'abord un texte à améliorer.",
+        aiError: "L'amélioration par IA a échoué.",
+        progress: "Complétion du CV",
         empty: "Aucun élément ajouté.",
         french: "Français",
         english: "Anglais",
@@ -188,6 +204,15 @@ const translations = {
         descriptionHint: "One achievement per line.",
         skillsHint: "Separate each skill with a comma.",
         interestsHint: "Separate each interest with a comma.",
+        aiImprove: "Improve with AI",
+        aiImproving: "Improving...",
+        aiToneLabel: "AI style",
+        aiToneProfessional: "Professional",
+        aiToneConcise: "Concise",
+        aiToneImpact: "Impact",
+        aiEmpty: "Write something to improve first.",
+        aiError: "AI improvement failed.",
+        progress: "Resume completion",
         empty: "No items added yet.",
         french: "French",
         english: "English",
@@ -294,6 +319,94 @@ function EmptyState({ text }: { text: string }) {
         <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center sm:py-8 dark:border-slate-700">
             <FileText className="mb-2 h-6 w-6 text-slate-300 sm:mb-3 sm:h-7 sm:w-7 dark:text-slate-600" />
             <p className="text-[11px] text-slate-400 sm:text-xs">{text}</p>
+        </div>
+    );
+}
+
+const IMPROVE_TONES: { value: ImproveTone; labelKey: "aiToneProfessional" | "aiToneConcise" | "aiToneImpact" }[] = [
+    { value: "professional", labelKey: "aiToneProfessional" },
+    { value: "concise", labelKey: "aiToneConcise" },
+    { value: "impact", labelKey: "aiToneImpact" },
+];
+
+function AiImproveButton({
+    labels,
+    disabled,
+    onClick,
+}: {
+    labels: {
+        improve: string;
+        improving: string;
+    };
+    disabled: boolean;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            disabled={disabled}
+            className="mt-2 inline-flex items-center gap-1.5 rounded-lg border border-violet-200 bg-violet-50 px-2.5 py-1.5 text-[10px] font-semibold text-violet-700 transition-colors hover:bg-violet-100 disabled:cursor-not-allowed disabled:opacity-50 sm:text-[11px] dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300 dark:hover:bg-violet-500/20"
+        >
+            <Sparkles className="h-3 w-3" />
+            {disabled ? labels.improving : labels.improve}
+        </button>
+    );
+}
+
+function computeCompletion(resume: ResumeData): number {
+    const checks: boolean[] = [
+        Boolean(resume.profile.name?.trim()),
+        Boolean(resume.profile.title?.trim()),
+        Boolean(resume.profile.email?.trim()),
+        Boolean(resume.profile.phone?.trim()),
+        Boolean(resume.profile.address?.trim()),
+        Boolean(resume.profile.summary?.trim()),
+        Boolean(resume.profile.linkedin?.trim() || resume.profile.github?.trim()),
+        resume.experiences.length > 0 &&
+            resume.experiences.some(
+                (exp) =>
+                    exp.title?.trim() &&
+                    (exp.company?.trim() || exp.description.some((d) => d?.trim()))
+            ),
+        resume.education.some((edu) => edu.degree?.trim()),
+        resume.skills.filter((skill) => skill?.trim()).length >= 3,
+        resume.languages.some((language) => language.name?.trim()),
+    ];
+
+    const done = checks.filter(Boolean).length;
+    return Math.round((done / checks.length) * 100);
+}
+
+function CompletionBar({
+    values,
+    label,
+}: {
+    values: ResumeData;
+    label: string;
+}) {
+    const progress = computeCompletion(values);
+
+    return (
+        <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm sm:px-4 dark:border-slate-800 dark:bg-slate-900">
+            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide text-slate-400 sm:text-[11px]">
+                {label}
+            </span>
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                <div
+                    className={`h-full rounded-full transition-all duration-500 ${
+                        progress >= 80
+                            ? "bg-emerald-500"
+                            : progress >= 40
+                              ? "bg-indigo-500"
+                              : "bg-amber-400"
+                    }`}
+                    style={{ width: `${progress}%` }}
+                />
+            </div>
+            <span className="shrink-0 text-[11px] font-bold tabular-nums text-slate-700 sm:text-xs dark:text-slate-200">
+                {progress}%
+            </span>
         </div>
     );
 }
@@ -494,14 +607,44 @@ function ProfileFields({
     register,
     setValue,
     watch,
+    tone,
 }: {
     lang: Language;
     register: UseFormRegister<ResumeFormValues>;
     setValue: UseFormSetValue<ResumeFormValues>;
     watch: UseFormWatch<ResumeFormValues>;
+    tone: ImproveTone;
 }) {
     const t = translations[lang];
     const photo = watch(`${lang}.profile.photo`);
+    const summary = watch(`${lang}.profile.summary`);
+    const [isImproving, setIsImproving] = useState(false);
+
+    const handleImproveSummary = async () => {
+        const text = (summary ?? "").trim();
+        if (!text) {
+            window.alert(t.aiEmpty);
+            return;
+        }
+
+        setIsImproving(true);
+        try {
+            const { lines } = await improveWithAI({
+                kind: "summary",
+                text: [text],
+                lang,
+                tone,
+            });
+            setValue(`${lang}.profile.summary`, lines.join(" "), {
+                shouldDirty: true,
+            });
+        } catch (error) {
+            console.error("AI summary improve error:", error);
+            window.alert(t.aiError);
+        } finally {
+            setIsImproving(false);
+        }
+    };
 
     return (
         <EditorCard>
@@ -604,6 +747,14 @@ function ProfileFields({
                                     : "Describe your background, skills and goals..."
                             }
                         />
+                        <AiImproveButton
+                            labels={{
+                                improve: t.aiImprove,
+                                improving: t.aiImproving,
+                            }}
+                            disabled={isImproving}
+                            onClick={handleImproveSummary}
+                        />
                     </Field>
                 </div>
 
@@ -644,10 +795,16 @@ function ExperienceFields({
     lang,
     register,
     control,
+    setValue,
+    watch,
+    tone,
 }: {
     lang: Language;
     register: UseFormRegister<ResumeFormValues>;
     control: Control<ResumeFormValues>;
+    setValue: UseFormSetValue<ResumeFormValues>;
+    watch: UseFormWatch<ResumeFormValues>;
+    tone: ImproveTone;
 }) {
     const t = translations[lang];
     const name = lang === "fr" ? "fr.experiences" : "en.experiences";
@@ -656,6 +813,36 @@ function ExperienceFields({
         name,
         keyName: "fieldId",
     });
+    const [improvingIndex, setImprovingIndex] = useState<number | null>(null);
+
+    const handleImproveDescription = async (
+        index: number,
+        current: string[]
+    ) => {
+        const text = (current ?? []).filter((line) => line?.trim());
+        if (text.length === 0) {
+            window.alert(t.aiEmpty);
+            return;
+        }
+
+        setImprovingIndex(index);
+        try {
+            const { lines } = await improveWithAI({
+                kind: "experience",
+                text,
+                lang,
+                tone,
+            });
+            setValue(`${name}.${index}.description` as const, lines, {
+                shouldDirty: true,
+            });
+        } catch (error) {
+            console.error("AI experience improve error:", error);
+            window.alert(t.aiError);
+        } finally {
+            setImprovingIndex(null);
+        }
+    };
 
     return (
         <EditorCard>
@@ -739,6 +926,19 @@ function ExperienceFields({
                                                 placeholder={t.descriptionHint}
                                             />
                                         )}
+                                    />
+                                    <AiImproveButton
+                                        labels={{
+                                            improve: t.aiImprove,
+                                            improving: t.aiImproving,
+                                        }}
+                                        disabled={improvingIndex === index}
+                                        onClick={() =>
+                                            handleImproveDescription(
+                                                index,
+                                                watch(`${name}.${index}.description` as const) ?? []
+                                            )
+                                        }
                                     />
                                     <p className="mt-1.5 text-[10px] text-slate-400 sm:mt-2 sm:text-[11px]">
                                         {t.descriptionHint}
@@ -1063,6 +1263,7 @@ export default function ResumeForm({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isTranslating, setIsTranslating] = useState(false);
     const [status, setStatus] = useState<FeedbackStatus>(null);
+    const [aiTone, setAiTone] = useState<ImproveTone>("professional");
 
     const {
         register,
@@ -1083,6 +1284,10 @@ export default function ResumeForm({
 
     const t = translations[activeTab];
     const tGlobal = translations.fr;
+
+    const frValues = useWatch({ control, name: "fr" }) as ResumeFormValues["fr"];
+    const enValues = useWatch({ control, name: "en" }) as ResumeFormValues["en"];
+    const watchedValues = activeTab === "fr" ? frValues : enValues;
 
     const onSubmit = async (values: ResumeFormValues) => {
         setIsSubmitting(true);
@@ -1213,12 +1418,33 @@ export default function ResumeForm({
                         </button>
                     </div>
 
-                    <div className="flex items-center justify-center gap-2 px-2 py-1 text-[10px] text-slate-400 sm:px-3 sm:text-xs">
-                        <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                        {activeTab === "fr" ? t.version : t.versionEn}
+                    <div className="flex items-center gap-2 px-2 py-1 sm:gap-3 sm:px-3">
+                        <label className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-500 sm:text-[11px] dark:text-slate-400">
+                            <Sparkles className="h-3.5 w-3.5 text-violet-500" />
+                            {t.aiToneLabel}
+                            <select
+                                value={aiTone}
+                                onChange={(event) =>
+                                    setAiTone(event.target.value as ImproveTone)
+                                }
+                                className="rounded-lg border border-slate-200 bg-white px-1.5 py-1 text-[10px] font-medium text-slate-600 outline-none focus:border-violet-400 sm:text-[11px] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300"
+                            >
+                                {IMPROVE_TONES.map((tone) => (
+                                    <option key={tone.value} value={tone.value}>
+                                        {t[tone.labelKey]}
+                                    </option>
+                                ))}
+                            </select>
+                        </label>
+                        <span className="hidden items-center gap-1.5 text-[10px] text-slate-400 sm:flex sm:text-xs">
+                            <Globe className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                            {activeTab === "fr" ? t.version : t.versionEn}
+                        </span>
                     </div>
                 </div>
             </div>
+
+            <CompletionBar values={watchedValues} label={t.progress} />
 
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                 <div>
@@ -1246,6 +1472,7 @@ export default function ResumeForm({
                 register={register}
                 setValue={setValue}
                 watch={watch}
+                tone={aiTone}
             />
 
             <ExperienceFields
@@ -1253,6 +1480,9 @@ export default function ResumeForm({
                 lang={activeTab}
                 register={register}
                 control={control}
+                setValue={setValue}
+                watch={watch}
+                tone={aiTone}
             />
 
             <EducationFields

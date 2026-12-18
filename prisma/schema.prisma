@@ -23,6 +23,10 @@ model Resume {
   skillsEn     Json?
   languagesEn  Json?
   interestsEn  Json?
+
+  template     String   @default("modern")
+  accentColor  String   @default("#4F46E5")
+  sectionOrder Json?
   
   updatedAt    DateTime @default(now()) @updatedAt @db.Timestamp(3)
 }

@@ -26,11 +26,15 @@ export type AggregateResume = {
 
 export type ResumeMinAggregateOutputType = {
   id: string | null
+  template: string | null
+  accentColor: string | null
   updatedAt: Date | null
 }
 
 export type ResumeMaxAggregateOutputType = {
   id: string | null
+  template: string | null
+  accentColor: string | null
   updatedAt: Date | null
 }
 
@@ -48,6 +52,9 @@ export type ResumeCountAggregateOutputType = {
   skillsEn: number
   languagesEn: number
   interestsEn: number
+  template: number
+  accentColor: number
+  sectionOrder: number
   updatedAt: number
   _all: number
 }
@@ -55,11 +62,15 @@ export type ResumeCountAggregateOutputType = {
 
 export type ResumeMinAggregateInputType = {
   id?: true
+  template?: true
+  accentColor?: true
   updatedAt?: true
 }
 
 export type ResumeMaxAggregateInputType = {
   id?: true
+  template?: true
+  accentColor?: true
   updatedAt?: true
 }
 
@@ -77,6 +88,9 @@ export type ResumeCountAggregateInputType = {
   skillsEn?: true
   languagesEn?: true
   interestsEn?: true
+  template?: true
+  accentColor?: true
+  sectionOrder?: true
   updatedAt?: true
   _all?: true
 }
@@ -167,6 +181,9 @@ export type ResumeGroupByOutputType = {
   skillsEn: runtime.JsonValue | null
   languagesEn: runtime.JsonValue | null
   interestsEn: runtime.JsonValue | null
+  template: string
+  accentColor: string
+  sectionOrder: runtime.JsonValue | null
   updatedAt: Date
   _count: ResumeCountAggregateOutputType | null
   _min: ResumeMinAggregateOutputType | null
@@ -205,6 +222,9 @@ export type ResumeWhereInput = {
   skillsEn?: Prisma.JsonNullableFilter<"Resume">
   languagesEn?: Prisma.JsonNullableFilter<"Resume">
   interestsEn?: Prisma.JsonNullableFilter<"Resume">
+  template?: Prisma.StringFilter<"Resume"> | string
+  accentColor?: Prisma.StringFilter<"Resume"> | string
+  sectionOrder?: Prisma.JsonNullableFilter<"Resume">
   updatedAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
 }
 
@@ -222,6 +242,9 @@ export type ResumeOrderByWithRelationInput = {
   skillsEn?: Prisma.SortOrderInput | Prisma.SortOrder
   languagesEn?: Prisma.SortOrderInput | Prisma.SortOrder
   interestsEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  template?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  sectionOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -242,6 +265,9 @@ export type ResumeWhereUniqueInput = Prisma.AtLeast<{
   skillsEn?: Prisma.JsonNullableFilter<"Resume">
   languagesEn?: Prisma.JsonNullableFilter<"Resume">
   interestsEn?: Prisma.JsonNullableFilter<"Resume">
+  template?: Prisma.StringFilter<"Resume"> | string
+  accentColor?: Prisma.StringFilter<"Resume"> | string
+  sectionOrder?: Prisma.JsonNullableFilter<"Resume">
   updatedAt?: Prisma.DateTimeFilter<"Resume"> | Date | string
 }, "id">
 
@@ -259,6 +285,9 @@ export type ResumeOrderByWithAggregationInput = {
   skillsEn?: Prisma.SortOrderInput | Prisma.SortOrder
   languagesEn?: Prisma.SortOrderInput | Prisma.SortOrder
   interestsEn?: Prisma.SortOrderInput | Prisma.SortOrder
+  template?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  sectionOrder?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ResumeCountOrderByAggregateInput
   _max?: Prisma.ResumeMaxOrderByAggregateInput
@@ -282,6 +311,9 @@ export type ResumeScalarWhereWithAggregatesInput = {
   skillsEn?: Prisma.JsonNullableWithAggregatesFilter<"Resume">
   languagesEn?: Prisma.JsonNullableWithAggregatesFilter<"Resume">
   interestsEn?: Prisma.JsonNullableWithAggregatesFilter<"Resume">
+  template?: Prisma.StringWithAggregatesFilter<"Resume"> | string
+  accentColor?: Prisma.StringWithAggregatesFilter<"Resume"> | string
+  sectionOrder?: Prisma.JsonNullableWithAggregatesFilter<"Resume">
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Resume"> | Date | string
 }
 
@@ -299,6 +331,9 @@ export type ResumeCreateInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: string
+  accentColor?: string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Date | string
 }
 
@@ -316,6 +351,9 @@ export type ResumeUncheckedCreateInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: string
+  accentColor?: string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Date | string
 }
 
@@ -333,6 +371,9 @@ export type ResumeUpdateInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: Prisma.StringFieldUpdateOperationsInput | string
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -350,6 +391,9 @@ export type ResumeUncheckedUpdateInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: Prisma.StringFieldUpdateOperationsInput | string
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -367,6 +411,9 @@ export type ResumeCreateManyInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: string
+  accentColor?: string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Date | string
 }
 
@@ -384,6 +431,9 @@ export type ResumeUpdateManyMutationInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: Prisma.StringFieldUpdateOperationsInput | string
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -401,6 +451,9 @@ export type ResumeUncheckedUpdateManyInput = {
   skillsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   languagesEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   interestsEn?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  template?: Prisma.StringFieldUpdateOperationsInput | string
+  accentColor?: Prisma.StringFieldUpdateOperationsInput | string
+  sectionOrder?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -418,16 +471,23 @@ export type ResumeCountOrderByAggregateInput = {
   skillsEn?: Prisma.SortOrder
   languagesEn?: Prisma.SortOrder
   interestsEn?: Prisma.SortOrder
+  template?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
+  sectionOrder?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ResumeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  template?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type ResumeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  template?: Prisma.SortOrder
+  accentColor?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -455,6 +515,9 @@ export type ResumeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   skillsEn?: boolean
   languagesEn?: boolean
   interestsEn?: boolean
+  template?: boolean
+  accentColor?: boolean
+  sectionOrder?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["resume"]>
 
@@ -472,6 +535,9 @@ export type ResumeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   skillsEn?: boolean
   languagesEn?: boolean
   interestsEn?: boolean
+  template?: boolean
+  accentColor?: boolean
+  sectionOrder?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["resume"]>
 
@@ -489,6 +555,9 @@ export type ResumeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   skillsEn?: boolean
   languagesEn?: boolean
   interestsEn?: boolean
+  template?: boolean
+  accentColor?: boolean
+  sectionOrder?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["resume"]>
 
@@ -506,10 +575,13 @@ export type ResumeSelectScalar = {
   skillsEn?: boolean
   languagesEn?: boolean
   interestsEn?: boolean
+  template?: boolean
+  accentColor?: boolean
+  sectionOrder?: boolean
   updatedAt?: boolean
 }
 
-export type ResumeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profileFr" | "experienceFr" | "educationFr" | "skillsFr" | "languagesFr" | "interestsFr" | "profileEn" | "experienceEn" | "educationEn" | "skillsEn" | "languagesEn" | "interestsEn" | "updatedAt", ExtArgs["result"]["resume"]>
+export type ResumeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "profileFr" | "experienceFr" | "educationFr" | "skillsFr" | "languagesFr" | "interestsFr" | "profileEn" | "experienceEn" | "educationEn" | "skillsEn" | "languagesEn" | "interestsEn" | "template" | "accentColor" | "sectionOrder" | "updatedAt", ExtArgs["result"]["resume"]>
 
 export type $ResumePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Resume"
@@ -528,6 +600,9 @@ export type $ResumePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     skillsEn: runtime.JsonValue | null
     languagesEn: runtime.JsonValue | null
     interestsEn: runtime.JsonValue | null
+    template: string
+    accentColor: string
+    sectionOrder: runtime.JsonValue | null
     updatedAt: Date
   }, ExtArgs["result"]["resume"]>
   composites: {}
@@ -965,6 +1040,9 @@ export interface ResumeFieldRefs {
   readonly skillsEn: Prisma.FieldRef<"Resume", 'Json'>
   readonly languagesEn: Prisma.FieldRef<"Resume", 'Json'>
   readonly interestsEn: Prisma.FieldRef<"Resume", 'Json'>
+  readonly template: Prisma.FieldRef<"Resume", 'String'>
+  readonly accentColor: Prisma.FieldRef<"Resume", 'String'>
+  readonly sectionOrder: Prisma.FieldRef<"Resume", 'Json'>
   readonly updatedAt: Prisma.FieldRef<"Resume", 'DateTime'>
 }
     
