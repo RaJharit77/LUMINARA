@@ -122,6 +122,47 @@ export async function translateFromFrench() {
     revalidatePath("/dashboard");
 }
 /**
+ * Génère (ou régénère) le lien de partage public du CV : un UUID stocké
+ * sur le `Resume` et exposé via /share/[shareId]. Renvoie le nouvel UUID.
+ */
+export async function generateShareLink() {
+    await requireSession();
+
+    const existing = await getExistingResume();
+    const shareId = crypto.randomUUID();
+
+    if (existing) {
+        await prisma.resume.update({
+            where: { id: existing.id },
+            data: { shareId },
+        });
+    } else {
+        await prisma.resume.create({ data: { shareId } });
+    }
+
+    revalidatePath("/dashboard");
+    return shareId;
+}
+
+/**
+ * Révoque le lien de partage public : la page /share/[shareId] et le PDF
+ * public deviennent immédiatement inaccessibles (404).
+ */
+export async function revokeShareLink() {
+    await requireSession();
+
+    const existing = await getExistingResume();
+    if (existing?.shareId) {
+        await prisma.resume.update({
+            where: { id: existing.id },
+            data: { shareId: null },
+        });
+    }
+
+    revalidatePath("/dashboard");
+}
+
+/**
  * Enregistre les paramètres de design choisis dans la galerie de modèles :
  * template, couleur d'accent, ordre des sections et sections masquées.
  * Appliqués aux PDF FR et EN.

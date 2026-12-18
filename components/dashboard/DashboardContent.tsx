@@ -13,6 +13,7 @@ import { ResumePreviewCard } from "@/components/dashboard/ResumePreviewCard";
 import { DesignSettings } from "@/components/dashboard/DesignSettings";
 import { ImportResumeCard } from "@/components/dashboard/ImportResumeCard";
 import { BackupCard } from "@/components/dashboard/BackupCard";
+import { ShareLinkCard } from "@/components/dashboard/ShareLinkCard";
 import ResumeForm from "@/components/pdf/ResumePDFForm";
 import {
     isTemplateId,
@@ -65,6 +66,8 @@ export async function DashboardContent() {
             </section>
 
             <ImportResumeCard />
+
+            <ShareLinkCard shareId={resume.shareId} />
 
             <BackupCard />
 
