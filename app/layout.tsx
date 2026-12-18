@@ -87,7 +87,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: [{ url: "/icon.svg" }, { url: "/favicon.ico" }],
+    icon: [{ url: "/favicon.svg" }, { url: "/icon.svg" }],
     apple: [{ url: "/apple-touch-icon.png" }],
   },
   manifest: "/manifest.webmanifest",
