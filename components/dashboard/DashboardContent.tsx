@@ -11,6 +11,7 @@ import ResumeForm from "@/components/pdf/ResumePDFForm";
 import {
     isTemplateId,
     normalizeAccentColor,
+    normalizeHiddenSections,
     normalizeSectionOrder,
 } from "@/types/resume";
 
@@ -25,6 +26,7 @@ export async function DashboardContent() {
     const template = isTemplateId(resume.template) ? resume.template : "modern";
     const accentColor = normalizeAccentColor(resume.accentColor);
     const sectionOrder = normalizeSectionOrder(resume.sectionOrder);
+    const hiddenSections = normalizeHiddenSections(resume.hiddenSections);
 
     const userName =
         session.user.name?.trim().split(/\s+/)[0] || "Utilisateur";
@@ -48,10 +50,11 @@ export async function DashboardContent() {
                     </p>
                 </div>
                 <DesignSettings
-                    key={`${template}-${accentColor}-${sectionOrder.join(",")}`}
+                    key={`${template}-${accentColor}-${sectionOrder.join(",")}-${hiddenSections.join(",")}`}
                     template={template}
                     accentColor={accentColor}
                     sectionOrder={sectionOrder}
+                    hiddenSections={hiddenSections}
                 />
             </section>
 

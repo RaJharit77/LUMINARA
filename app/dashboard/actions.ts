@@ -11,6 +11,7 @@ import {
 import {
     isTemplateId,
     normalizeAccentColor,
+    normalizeHiddenSections,
     normalizeSectionOrder,
     type ProfileData,
     type ExperienceData,
@@ -122,22 +123,24 @@ export async function translateFromFrench() {
 }
 /**
  * Enregistre les paramètres de design choisis dans la galerie de modèles :
- * template, couleur d'accent et ordre des sections. Appliqués aux PDF
- * FR et EN.
+ * template, couleur d'accent, ordre des sections et sections masquées.
+ * Appliqués aux PDF FR et EN.
  */
 export async function updateResumeSettings(input: {
     template: string;
     accentColor: string;
     sectionOrder: string[];
+    hiddenSections: string[];
 }) {
     await requireSession();
 
     const template = isTemplateId(input.template) ? input.template : "modern";
     const accentColor = normalizeAccentColor(input.accentColor);
     const sectionOrder = normalizeSectionOrder(input.sectionOrder);
+    const hiddenSections = normalizeHiddenSections(input.hiddenSections);
 
     const existing = await getExistingResume();
-    const data = { template, accentColor, sectionOrder };
+    const data = { template, accentColor, sectionOrder, hiddenSections: asJson(hiddenSections) };
 
     if (existing) {
         await prisma.resume.update({ where: { id: existing.id }, data });

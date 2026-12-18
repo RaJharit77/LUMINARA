@@ -47,6 +47,16 @@ export function normalizeSectionOrder(value: unknown): SectionKey[] {
     return [...cleaned, ...missing];
 }
 
+/**
+ * Liste les sections masquées du PDF. Seules les clés connues sont
+ * conservées ; une section absente du CV reste de toute façon invisible.
+ */
+export function normalizeHiddenSections(value: unknown): SectionKey[] {
+    if (!Array.isArray(value)) return [];
+
+    return DEFAULT_SECTION_ORDER.filter((key) => value.includes(key));
+}
+
 export const DEFAULT_ACCENT_COLOR = "#4F46E5";
 
 export function normalizeAccentColor(value: unknown): string {

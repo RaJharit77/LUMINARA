@@ -27,6 +27,7 @@ model Resume {
   template     String   @default("modern")
   accentColor  String   @default("#4F46E5")
   sectionOrder Json?
+  hiddenSections Json?
   
   updatedAt    DateTime @default(now()) @updatedAt @db.Timestamp(3)
 }
