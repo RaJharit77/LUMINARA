@@ -28,6 +28,8 @@ model Resume {
   accentColor  String   @default("#4F46E5")
   sectionOrder Json?
   hiddenSections Json?
-  
+
+  shareId      String?  @unique
+
   updatedAt    DateTime @default(now()) @updatedAt @db.Timestamp(3)
 }

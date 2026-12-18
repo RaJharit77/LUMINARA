@@ -4,15 +4,8 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { renderToBuffer } from "@react-pdf/renderer";
-import { createElement } from "react";
-import { ResumePDF } from "@/components/pdf/ResumePDF";
 import { prisma } from "@/lib/prisma";
-import {
-    isTemplateId,
-    normalizeAccentColor,
-    normalizeHiddenSections,
-} from "@/types/resume";
+import { renderResumePdf } from "@/lib/resume-pdf";
 
 export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
@@ -29,20 +22,7 @@ export async function GET(request: NextRequest) {
             );
         }
 
-        const template = isTemplateId(resume.template)
-            ? resume.template
-            : "modern";
-        const accentColor = normalizeAccentColor(resume.accentColor);
-
-        const pdfDocument = createElement(ResumePDF, {
-            data: resume as unknown as Parameters<typeof ResumePDF>[0]["data"],
-            lang,
-            template,
-            accentColor,
-            sectionOrder: resume.sectionOrder,
-            hiddenSections: normalizeHiddenSections(resume.hiddenSections),
-        }) as Parameters<typeof renderToBuffer>[0];
-        const pdfBuffer = await renderToBuffer(pdfDocument);
+        const pdfBuffer = await renderResumePdf(resume, lang);
 
         return new NextResponse(new Uint8Array(pdfBuffer), {
             headers: {
