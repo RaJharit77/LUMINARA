@@ -547,6 +547,7 @@ export const ResumeScalarFieldEnum = {
   template: 'template',
   accentColor: 'accentColor',
   sectionOrder: 'sectionOrder',
+  hiddenSections: 'hiddenSections',
   updatedAt: 'updatedAt'
 } as const
 
