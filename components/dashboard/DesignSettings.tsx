@@ -8,6 +8,8 @@ import {
     ArrowUp,
     ArrowDown,
     Check,
+    Eye,
+    EyeOff,
     Loader2,
     Sparkles,
     Info,
@@ -172,11 +174,13 @@ export function DesignSettings({
     template: initialTemplate,
     accentColor: initialAccent,
     sectionOrder: initialOrder,
+    hiddenSections: initialHidden,
     lang = "fr",
 }: {
     template: TemplateId;
     accentColor: string;
     sectionOrder: SectionKey[];
+    hiddenSections: SectionKey[];
     lang?: "fr" | "en";
 }) {
     const router = useRouter();
@@ -187,6 +191,7 @@ export function DesignSettings({
     const [order, setOrder] = useState<SectionKey[]>(
         initialOrder.length ? initialOrder : DEFAULT_SECTION_ORDER
     );
+    const [hidden, setHidden] = useState<SectionKey[]>(initialHidden);
     const [isSaving, setIsSaving] = useState(false);
     const [saved, setSaved] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -200,11 +205,25 @@ export function DesignSettings({
         setSaved(false);
     };
 
+    const toggleHidden = (key: SectionKey) => {
+        setHidden((current) =>
+            current.includes(key)
+                ? current.filter((item) => item !== key)
+                : [...current, key]
+        );
+        setSaved(false);
+    };
+
     const handleSave = async () => {
         setIsSaving(true);
         setError(null);
         try {
-            await updateResumeSettings({ template, accentColor: accent, sectionOrder: order });
+            await updateResumeSettings({
+                template,
+                accentColor: accent,
+                sectionOrder: order,
+                hiddenSections: hidden,
+            });
             setSaved(true);
             router.refresh();
             setTimeout(() => setSaved(false), 3000);
@@ -342,6 +361,31 @@ export function DesignSettings({
                                         : SECTION_LABELS[key].en}
                                 </span>
                                 <span className="flex gap-1">
+                                    <button
+                                        type="button"
+                                        onClick={() => toggleHidden(key)}
+                                        className={`rounded-md p-1 transition-colors ${
+                                            hidden.includes(key)
+                                                ? "text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700"
+                                                : "text-emerald-600 hover:bg-slate-200 dark:text-emerald-400 dark:hover:bg-slate-700"
+                                        }`}
+                                        title={
+                                            hidden.includes(key)
+                                                ? isFr
+                                                    ? "Afficher dans le PDF"
+                                                    : "Show in PDF"
+                                                : isFr
+                                                  ? "Masquer dans le PDF"
+                                                  : "Hide from PDF"
+                                        }
+                                        aria-pressed={hidden.includes(key)}
+                                    >
+                                        {hidden.includes(key) ? (
+                                            <EyeOff className="h-3 w-3" />
+                                        ) : (
+                                            <Eye className="h-3 w-3" />
+                                        )}
+                                    </button>
                                     <button
                                         type="button"
                                         onClick={() => moveSection(index, -1)}

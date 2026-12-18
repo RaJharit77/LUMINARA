@@ -8,7 +8,11 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { createElement } from "react";
 import { ResumePDF } from "@/components/pdf/ResumePDF";
 import { prisma } from "@/lib/prisma";
-import { isTemplateId, normalizeAccentColor } from "@/types/resume";
+import {
+    isTemplateId,
+    normalizeAccentColor,
+    normalizeHiddenSections,
+} from "@/types/resume";
 
 export async function GET(request: NextRequest) {
     const searchParams = request.nextUrl.searchParams;
@@ -36,6 +40,7 @@ export async function GET(request: NextRequest) {
             template,
             accentColor,
             sectionOrder: resume.sectionOrder,
+            hiddenSections: normalizeHiddenSections(resume.hiddenSections),
         }) as Parameters<typeof renderToBuffer>[0];
         const pdfBuffer = await renderToBuffer(pdfDocument);
 
