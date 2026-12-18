@@ -5,7 +5,7 @@
 <h1 align="center">LUMINARA</h1>
 
 <p align="center">
-  <strong>La forge légendaire de CV bilingues</strong> — créez, importez, améliorez et exportez
+  <strong>Le studio tout-en-un de vos CV bilingues</strong> — créez, importez, améliorez et exportez
   des CV professionnels FR/EN en PDF A4.
 </p>
 
