@@ -1,3 +1,8 @@
+/**
+ * Page /dashboard — protégée par NextAuth (redirection vers /login).
+ * Rend le header, le bandeau de bienvenue et le contenu du studio
+ * (préviews, design, import, sauvegarde, éditeur) dans un Suspense.
+ */
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";

@@ -1,3 +1,6 @@
+/**
+ * Template « Colonne latérale » : bandeau coloré fixe (photo, contacts, compétences, langues, intérêts) et colonne principale (résumé, expériences, formation).
+ */
 import {
     Page,
     Text,

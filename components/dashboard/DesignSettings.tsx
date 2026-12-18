@@ -1,3 +1,8 @@
+/**
+ * Paramètres de design du CV (client) : galerie des 4 modèles avec
+ * aperçus, couleur d'accent, ordre des sections et masquage des sections.
+ * La sauvegarde passe par la server action `updateResumeSettings`.
+ */
 "use client";
 
 import { useState } from "react";

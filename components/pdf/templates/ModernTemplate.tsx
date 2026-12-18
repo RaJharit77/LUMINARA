@@ -1,3 +1,6 @@
+/**
+ * Template « Moderne » : en-tête contrasté sur fond navy, marqueurs d'accent, badges de compétences. Design d'origine du projet, paramétré par la couleur d'accent.
+ */
 import {
     Page,
     Text,

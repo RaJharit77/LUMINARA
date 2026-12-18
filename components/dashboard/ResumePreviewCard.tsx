@@ -1,3 +1,7 @@
+/**
+ * Carte de prévisualisation d'une version du CV (fr | en) :
+ * pointe vers GET /api/cv/pdf?lang=… qui génère le PDF à la demande.
+ */
 import { Download, FileText, Languages, ArrowUpRight } from "lucide-react";
 
 export function ResumePreviewCard({ lang }: { lang: "fr" | "en" }) {

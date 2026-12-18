@@ -1,3 +1,6 @@
+/**
+ * Template « Minimal » : beaucoup de blanc, titres micro en letter-spacing, filets discrets. Très lisible et sobre.
+ */
 import {
     Page,
     Text,

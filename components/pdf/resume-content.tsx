@@ -1,3 +1,8 @@
+/**
+ * Préparation du contenu partagé entre les 4 templates PDF : traductions
+ * des libellés, filtrage des sections vides, formatage des URL/contacts
+ * et utilitaires de couleur (alpha, éclaircissement) dérivés de l'accent.
+ */
 import type {
     EducationData,
     ExperienceData,
