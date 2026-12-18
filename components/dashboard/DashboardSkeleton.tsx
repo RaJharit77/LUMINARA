@@ -1,3 +1,4 @@
+/** Squelette de chargement affiché pendant le rendu serveur du dashboard. */
 export function DashboardSkeleton() {
     return (
         <div className="mx-auto max-w-7xl animate-pulse space-y-4 px-3 py-5 sm:space-y-6 sm:px-6 sm:py-6 lg:px-8 lg:py-8">

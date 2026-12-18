@@ -10,6 +10,12 @@
 </p>
 
 <p align="center">
+  Luminara est un studio de CV web personnel et sécurisé : rédigez votre CV en français et en
+  anglais, importez un CV existant (PDF/DOCX) que l'IA structure pour vous, améliorez chaque
+  section à la demande, choisissez parmi 4 modèles de PDF et téléchargez un document prêt à envoyer.
+</p>
+
+<p align="center">
   <a href="#-fonctionnalités">Fonctionnalités</a> ·
   <a href="#-démarrage-rapide">Démarrage</a> ·
   <a href="#-variables-denvironnement">Configuration</a> ·
@@ -50,16 +56,23 @@
 
 ## 🛠 Stack
 
-| Domaine | Technologie |
-| --- | --- |
-| Framework | [Next.js](https://nextjs.org) (App Router, Server Actions, Turbopack) |
-| UI | React 19, Tailwind CSS v4, lucide-react, react-hook-form |
-| PDF | `@react-pdf/renderer` (4 templates) |
-| Base de données | PostgreSQL ([NeonDB](https://neon.tech)) via [Prisma](https://prisma.io) 7 |
-| Authentification | NextAuth v5 (GitHub) |
-| IA | [Mistral AI](https://mistral.ai) (structuration + réécriture) |
-| Traduction | [DeepL](https://www.deepl.com/pro-api) |
-| Fichiers | `unpdf` (PDF), `mammoth` (DOCX), Google Picker API (photos Drive) |
+## 🧰 Technologies utilisées
+
+| Domaine | Technologie | Version |
+| --- | --- | --- |
+| Framework | [Next.js](https://nextjs.org) (App Router, Server Actions, Turbopack) | 16.4 |
+| UI | [React](https://react.dev) | 19.3 |
+| Style | [Tailwind CSS](https://tailwindcss.com) | 4.3 |
+| Formulaires | [React Hook Form](https://react-hook-form.com) | 7.92 |
+| PDF | [@react-pdf/renderer](https://react-pdf.org) (4 templates) | 4.9 |
+| ORM | [Prisma](https://prisma.io) + `@prisma/adapter-pg` | 7.10 |
+| Base de données | PostgreSQL ([NeonDB](https://neon.tech)) | — |
+| Authentification | [NextAuth](https://authjs.dev) v5 (GitHub) | 5.0 beta |
+| IA | [Mistral AI](https://mistral.ai) (structuration + réécriture) | API v1 |
+| Traduction | [DeepL](https://www.deepl.com/pro-api) (`deepl-node`) | API v2 |
+| Extraction de fichiers | `unpdf` (PDF), `mammoth` (DOCX), Google Picker API (photos Drive) | 3.1 / 1.13 |
+| Langage | [TypeScript](https://www.typescriptlang.org) | 5.9 |
+| CI | GitHub Actions (lint, types, build) | — |
 
 ## 🚀 Démarrage rapide
 
@@ -139,4 +152,9 @@ pnpm build             # Build de production
 
 ## 📄 Licence
 
-Projet personnel — © Rajoharitiana Ainasoa Raharison.
+**Licence propriétaire** — Tous droits réservés.
+
+© 2026 Rajoharitiana Ainasoa Raharison. Ce projet et son code source sont la propriété
+exclusive de leur auteur. Toute reproduction, distribution, modification ou utilisation
+commerciale, partielle ou intégrale, est interdite sans autorisation écrite préalable
+de l'auteur.

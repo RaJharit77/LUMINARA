@@ -1,3 +1,7 @@
+/**
+ * Bandeau d'accueil : message personnalisé avec le prénom de
+ * l'utilisateur et rappel des versions disponibles (FR / EN).
+ */
 import { Sparkles, FileText, ShieldCheck, Zap } from "lucide-react";
 
 export function WelcomeBanner({ userName }: { userName: string }) {

@@ -1,3 +1,8 @@
+/**
+ * Point d'entrée du document PDF : prépare le contenu partagé, applique
+ * l'ordre et le masquage des sections, puis délègue le rendu au template
+ * choisi (modern, classic, minimal ou sidebar).
+ */
 import { Document } from "@react-pdf/renderer";
 
 import {

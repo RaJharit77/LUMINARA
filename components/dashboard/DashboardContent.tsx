@@ -1,3 +1,9 @@
+/**
+ * Contenu du tableau de bord (Server Component) : charge le `Resume`
+ * en base (le crée s'il n'existe pas), puis rend, dans l'ordre :
+ * préviews FR/EN, paramètres de design, import IA, sauvegarde JSON
+ * et éditeur de contenu.
+ */
 import { connection } from "next/server";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";

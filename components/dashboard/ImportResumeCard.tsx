@@ -1,3 +1,9 @@
+/**
+ * Import d'un CV existant (client) : upload PDF/DOCX/TXT vers
+ * POST /api/cv/import (extraction + structuration Mistral), aperçu des
+ * données détectées, puis application via `applyImportedResume` avec
+ * option de traduction EN (DeepL).
+ */
 "use client";
 
 import { useRef, useState } from "react";

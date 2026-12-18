@@ -1,3 +1,7 @@
+/**
+ * Pied de page commun aux 4 templates PDF : nom du propriétaire,
+ * mention Luminara et numérotation des pages (répété sur chaque page).
+ */
 import { Text, View, StyleSheet } from "@react-pdf/renderer";
 import type { ResumeContent } from "./resume-content";
 

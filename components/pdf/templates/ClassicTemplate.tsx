@@ -1,3 +1,6 @@
+/**
+ * Template « Classique » : police Times, en-tête centré, titres small-caps avec filet d'accent. Style intemporel type CV européen.
+ */
 import {
     Page,
     Text,

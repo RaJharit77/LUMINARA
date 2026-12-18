@@ -1,3 +1,7 @@
+/**
+ * En-tête fixe du studio : logo LUMINARA, lien vers le dashboard
+ * et bouton de déconnexion (NextAuth).
+ */
 "use client";
 
 import { signOut } from "next-auth/react";
