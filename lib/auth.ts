@@ -1,3 +1,8 @@
+/**
+ * Configuration NextAuth (v5) : authentification GitHub + allow-list
+ * (`ALLOWED_GITHUB_EMAIL` / `ALLOWED_GITHUB_USERNAME`) afin de restreindre
+ * l'accès au studio à un seul compte.
+ */
 import NextAuth from "next-auth";
 import GitHub from "next-auth/providers/github";
 

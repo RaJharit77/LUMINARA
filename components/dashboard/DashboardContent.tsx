@@ -6,6 +6,7 @@ import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
 import { ResumePreviewCard } from "@/components/dashboard/ResumePreviewCard";
 import { DesignSettings } from "@/components/dashboard/DesignSettings";
 import { ImportResumeCard } from "@/components/dashboard/ImportResumeCard";
+import { BackupCard } from "@/components/dashboard/BackupCard";
 import ResumeForm from "@/components/pdf/ResumePDFForm";
 import {
     isTemplateId,
@@ -55,6 +56,8 @@ export async function DashboardContent() {
             </section>
 
             <ImportResumeCard />
+
+            <BackupCard />
 
             <section className="space-y-3 sm:space-y-4 lg:space-y-5">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">

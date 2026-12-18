@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
     title: "Connexion",
     description:
-        "Connectez-vous à Lumina CV pour gérer et exporter vos CV professionnels bilingues en toute sécurité.",
+        "Connectez-vous à Luminara pour gérer et exporter vos CV professionnels bilingues en toute sécurité.",
     robots: {
         index: false,
         follow: false,

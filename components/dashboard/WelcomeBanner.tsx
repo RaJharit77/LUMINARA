@@ -10,7 +10,7 @@ export function WelcomeBanner({ userName }: { userName: string }) {
                 <div className="min-w-0 max-w-2xl space-y-3 sm:space-y-4">
                     <div className="inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-400/10 px-2.5 py-1 text-[10px] font-medium text-indigo-300 sm:px-3 sm:py-1.5 sm:text-xs">
                         <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-                        <span className="truncate">Lumina Resume Workspace</span>
+                        <span className="truncate">Luminara · Legendary CV Studio</span>
                     </div>
 
                     <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">

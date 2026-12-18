@@ -1,3 +1,8 @@
+/**
+ * Intégration Google Drive (Google Picker API) pour choisir une photo de
+ * profil hébergée dans le Drive de l'utilisateur et la convertir en URL
+ * directe affichable dans l'éditeur et le PDF.
+ */
 declare global {
     interface Window {
         gapi: {

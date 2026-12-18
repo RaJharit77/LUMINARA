@@ -1,3 +1,10 @@
+/**
+ * Traduction du CV français vers l'anglais via l'API DeepL.
+ * Seuls les champs textuels sont traduits : les identifiants, la photo
+ * et les compétences techniques restent inchangés.
+ *
+ * Nécessite la variable d'environnement `DEEPL_API_KEY`.
+ */
 import * as deepl from "deepl-node";
 
 const deeplClient = new deepl.DeepLClient(process.env.DEEPL_API_KEY!);

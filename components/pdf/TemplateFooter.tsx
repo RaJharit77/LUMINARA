@@ -36,7 +36,7 @@ export function TemplateFooter({
                 {displayName}
             </Text>
             <Text>
-                Lumina CV · {t.footer} · {lang.toUpperCase()}
+                Luminara · {t.footer} · {lang.toUpperCase()}
             </Text>
             <Text
                 render={({ pageNumber, totalPages }) =>

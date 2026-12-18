@@ -12,6 +12,14 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored third-party files (Prisma agent skills):
+    ".agents/**",
+    ".claude/**",
+    ".cursor/**",
+    ".devin/**",
+    // Generated code:
+    "generated/**",
+    "prisma/contract.d.ts",
   ]),
 ]);
 
